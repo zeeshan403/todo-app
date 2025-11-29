@@ -1,0 +1,103 @@
+
+<h1 class="mt-10 ml-110 text-2xl">Todo App</h1>
+<div class="mt-5 p-6 max-w-3xl mx-auto border rounded shadow bg-gray-200">
+
+  <div class="flex  mb-3">
+     <input type="text"
+         [(ngModel)]="searchText"
+         class="w-80 mt-0 p-2 border rounded mb-4 "
+         placeholder="Search..." />
+    <button
+      class="bg-blue-600 text-white px-4 py-2 rounded w-32 ml-60 h-10"
+      (click)="openCreateDialog()">
+      Create
+    </button>
+
+   </div>
+  
+  <table class="w-full border">
+    <thead class="bg-gray-200">
+      <tr>
+        <th class="p-2 border">ID</th>
+        <th class="border p-2">Title</th>
+        <th class="border p-2">Description</th>
+        <th class="border p-2">Due Date</th>
+        <th class="border p-2">Status</th>
+        <th class="border p-2">Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+     <tr *ngFor="let t of filteredTodos; let i = index"
+          class="hover:bg-gray-100">
+
+        <td class="p-2 border">{{ i + 1 }}</td>
+        <td class="border p-2">{{ t.title }}</td>
+        <td class="border p-2">{{ t.description }}</td>
+        <td class="border p-2">{{ t.dueDate }}</td>
+        <td class="border p-2">{{ t.status }}</td>
+
+        <td class="border p-2 space-x-2">
+          <button class="bg-yellow-500 text-white px-3 py-1 rounded"
+                  (click)="openEditDialog(t)">
+            Edit
+          </button>
+
+          <button class="bg-red-600 text-white px-3 py-1 rounded"
+                  (click)="deleteTodo(t.id!)">
+            Delete
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="showDialog"
+       class="fixed inset-0 bg-black/50 flex justify-center items-center">
+
+    <div class="bg-white w-96 p-6 rounded shadow-xl">
+
+      <h2 class="text-xl font-bold mb-4">
+        {{ isEdit ? 'Edit Todo' : 'Create Todo' }}
+      </h2>
+
+      <form (ngSubmit)="saveTodo()" class="space-y-3">
+
+        <input type="text" class="w-full p-2 border rounded"
+               placeholder="Title" [(ngModel)]="formData.title"
+               name="title" required />
+
+        <textarea class="w-full p-2 border rounded" rows="3"
+                  placeholder="Description"
+                  [(ngModel)]="formData.description"
+                  name="description" required></textarea>
+
+        <input type="date" class="w-full p-2 border rounded"
+               [(ngModel)]="formData.dueDate"
+               name="dueDate" required />
+
+        <select class="w-full p-2 border rounded"
+                [(ngModel)]="formData.status"
+                name="status">
+          <option value="Pending">Pending</option>
+          <option value="In-Progress">In-Progress</option>
+          <option value="Complete">Complete</option>
+        </select>
+
+        <div class="flex justify-end gap-2">
+
+          <button type="button" class="px-4 py-2 border rounded"
+                  (click)="showDialog = false">
+            Cancel
+          </button>
+
+          <button class="px-4 py-2 bg-blue-600 text-white rounded">
+            Save
+          </button>
+
+        </div>
+
+      </form>
+    </div>
+  </div>
+</div>
